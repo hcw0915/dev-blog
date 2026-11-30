@@ -97,6 +97,7 @@ tree-shaking、CSS 自訂屬性的 computed 值）、以及可以帶走的判斷
 | 文件 | Canva design ID |
 |---|---|
 | 中文履歷「侯承緯 Antonio」（主要版本） | `DAGhwJ3QIwQ` |
-| 英文履歷（2023，待更新） | `DAFXb2_tti4` |
+| 英文履歷「Antonio Hou - Resume (EN)」（由中文版複製翻譯，版面相同） | `DAHcXEAGbxE` |
+| 舊英文履歷（2023，已停用） | `DAFXb2_tti4` |
 
 用 design ID 呼叫 `read-design` 讀內容。改履歷前先問，改完要他在 Canva 確認。
