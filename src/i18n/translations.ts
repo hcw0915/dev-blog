@@ -47,7 +47,9 @@ export const translations = {
             '基礎組件設計管理，美術團隊溝通與管理組件規格',
             '首屏資源效能優化手段 (服務端渲染，動態導入等)',
             '動態 SEO 建立，配合多語系建立對應 sitemap 與頁面標籤',
-            '活動類型私有包開發，SDK 導出與 iframe 方案處理'
+            '活動類型私有包開發，SDK 導出與 iframe 方案處理',
+            'AI 導入：建立團隊 Keyword RAG 知識庫（四層架構、480+ 份文件與自動校驗），以 MCP 串接工作流完成日常開發與 bug 修復',
+            'AI 開發工作流：將需求拆解、實作、獨立審查與測試、交付到知識回寫串成固定流程，由 PM／審查／測試等專職 agent 分工'
           ]
         },
         yingtong: {
@@ -289,7 +291,9 @@ export const translations = {
             'Owned base component design and specs, working directly with the art team',
             'Improved first-load performance with server-side rendering and dynamic imports',
             'Implemented dynamic SEO with per-locale sitemaps and meta tags',
-            'Built private campaign packages shipped as SDKs, including iframe-based integration'
+            'Built private campaign packages shipped as SDKs, including iframe-based integration',
+            "AI adoption: built the team's Keyword RAG knowledge base (4 layers, 480+ docs, automated checks) and an MCP-driven workflow for daily development and bug fixes",
+            'AI dev workflow: chained requirement breakdown, implementation, independent review & testing, delivery and knowledge write-back into one process, run by dedicated PM / reviewer / QA agents'
           ]
         },
         yingtong: {

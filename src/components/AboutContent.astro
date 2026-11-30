@@ -23,7 +23,7 @@ import {
   socialMediaList,
   familiarSkills,
   experiencedSkills,
-  PDF_PATH,
+  pdfPath,
   GITHUB_URL,
   EMAIL
 } from "@/config/about"
@@ -116,7 +116,7 @@ const personJsonLd = JSON.stringify({
           <p class="mt-2 bg-brand-gradient bg-clip-text text-lg font-semibold text-transparent">{a.subtitle}</p>
           <p class="mt-4 max-w-2xl leading-relaxed text-zinc-600 dark:text-zinc-300">{a.intro}</p>
           <div class="mt-6 flex flex-wrap justify-center gap-2 md:justify-start">
-            <a href={PDF_PATH} download class="about-cta about-cta-primary">
+            <a href={pdfPath(locale)} download class="about-cta about-cta-primary">
               <IoDownloadOutline className="text-lg" />
               {a.downloadResume}
             </a>

@@ -3,7 +3,9 @@ import { IoMailOutline, IoLogoGithub } from "react-icons/io5"
 
 export const GITHUB_URL = "https://github.com/hcw0915"
 export const EMAIL = "love233031@gmail.com"
-export const PDF_PATH = "/Antonio_Hou_resume.pdf"
+/** 履歷 PDF：中文版與英文版各一份，依頁面語系給對應的檔案 */
+export const PDF_PATHS = { zh: "/Antonio_Hou_resume.pdf", en: "/Antonio_Hou_resume_en.pdf" } as const
+export const pdfPath = (locale: "zh" | "en") => PDF_PATHS[locale]
 
 export interface SocialMedia {
   label: string

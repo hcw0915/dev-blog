@@ -14,7 +14,7 @@ import { displayTags, tagStyle, primaryTag } from "@/lib/tags"
 import { formatDate } from "@/i18n/utils"
 import { assignKinds } from "@/lib/thumb"
 import { slugOf } from "@/lib/post"
-import { PDF_PATH, GITHUB_URL, EMAIL } from "@/config/about"
+import { pdfPath, GITHUB_URL, EMAIL } from "@/config/about"
 import { IoLogoGithub, IoMailOutline, IoDocumentTextOutline, IoPersonOutline } from "react-icons/io5"
 import HeroShader from "@/components/HeroShader.astro"
 import PostRow from "@/components/PostRow.astro"
@@ -107,7 +107,7 @@ const topics = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8)
             <span transition:name="about-avatar" class="inline-flex"><IoPersonOutline className="text-base" /></span>
             {t.home.ctaAbout}
           </a>
-          <a href={PDF_PATH} download class="hero-cta">
+          <a href={pdfPath(locale)} download class="hero-cta">
             <IoDocumentTextOutline className="text-base" />
             {t.home.ctaResume}
           </a>
