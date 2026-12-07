@@ -69,6 +69,7 @@ export const POST_TOPICS: Record<string, TopicId[]> = {
   "hairline-fractional-dpr": ["css-styling", "browser-platform"],
   "sticky-wrapper-same-height": ["css-styling"],
   "cookie-local-storage": ["browser-platform"],
+  "frontend-security-xss-csrf-csp": ["browser-platform", "javascript-core"],
   browser: ["browser-platform"],
   "blob-file": ["browser-platform", "javascript-core"],
   "js-new-url-url-search-params": ["browser-platform", "javascript-core"],
@@ -189,7 +190,7 @@ const NOTE = [
   "react-three-fiber-apple-watch", "shader-uniform-attribute-varying", "shader-color-offset",
   "shader-built-in-variables", "next-images", "ssr-ssg-csr-isr", "js-var-let-const", "js-shallow-copy-deep-copy",
   "js-proxy", "blob-file", "cookie-local-storage", "shadow-dom-web-component", "pnpm-monorepo",
-  "react-unstyled-component", "react-recursive-folders-components",
+  "react-unstyled-component", "react-recursive-folders-components", "frontend-security-xss-csrf-csp",
 ]
 
 export const POST_KIND: Record<string, PostKind> = Object.fromEntries([
