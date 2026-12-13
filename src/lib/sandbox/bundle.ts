@@ -110,6 +110,22 @@ window.__sandbox_run=async function(entry){
 export interface BuildOptions {
   /** 入口，預設 index.html */
   entry?: string
+  /**
+   * 頁面語系，寫進預覽 <html> 的 data-locale。範例可以用它切換文字：
+   * 同一段放 `<span data-zh>…</span><span data-en>…</span>`，再用 CSS 依 data-locale 藏掉另一個。
+   * 不改 lang：只有中文的範例在英文頁仍要維持 zh-TW，字型才不會選到別的字形。
+   */
+  locale?: "zh" | "en"
+}
+
+/**
+ * 在 <html> 標籤上標出語系。沒有 <html> 的片段不處理：硬包一層可能把 doctype 擠到後面、掉進 quirks mode，
+ * 要切語系的範例自己寫完整的 <html> 就好。
+ */
+function tagLocale(html: string, locale: "zh" | "en"): string {
+  return html.replace(/<html\b[^>]*>/i, tag =>
+    tag.replace(/\sdata-locale=["'][^"']*["']/i, "").replace(/>$/, ` data-locale="${locale}">`)
+  )
 }
 
 export function buildPreview(files: FileMap, opts: BuildOptions = {}): string {
@@ -118,6 +134,8 @@ export function buildPreview(files: FileMap, opts: BuildOptions = {}): string {
   if (html === undefined) {
     return `<!doctype html><body style="font-family:system-ui;padding:24px;color:#888">No <code>${entry}</code></body>`
   }
+
+  if (opts.locale) html = tagLocale(html, opts.locale)
 
   let needsRuntime = false
 

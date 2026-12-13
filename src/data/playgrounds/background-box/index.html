@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,60 +12,81 @@
 <main class="page">
   <header class="intro">
     <h1>padding-box vs border-box</h1>
-    <p>Every background layer can say where it stops painting. That one keyword is what makes gradient borders work.</p>
+    <p>
+      <span data-zh>background 的每一層都能指定畫到哪裡為止，漸層邊框就靠這個關鍵字。</span>
+      <span data-en>Every background layer can say where it stops painting. That one keyword is what makes gradient borders work.</span>
+    </p>
   </header>
 
-  <h2 class="section-title">Where each box ends</h2>
-  <p class="section-note">Same gradient, same 18px dashed border and 18px padding. Only background-clip changes.</p>
+  <h2 class="section-title">
+    <span data-zh>每種 box 畫到哪裡</span>
+    <span data-en>Where each box ends</span>
+  </h2>
+  <p class="section-note">
+    <span data-zh>同一個漸層、同樣 18px 的虛線邊框和 18px 的 padding，只改 background-clip。</span>
+    <span data-en>Same gradient, same 18px dashed border and 18px padding. Only background-clip changes.</span>
+  </p>
   <div class="clip-row">
     <figure class="clip-item">
       <div class="clip-box clip-box--border"><span>content</span></div>
       <figcaption>
         <code>border-box</code>
-        <small>The default. Paints under the border, so the gradient shows between the dashes.</small>
+        <small data-zh>預設值。畫到邊框底下，虛線縫隙透出漸層。</small>
+        <small data-en>The default. Paints under the border, so the gradient shows between the dashes.</small>
       </figcaption>
     </figure>
     <figure class="clip-item">
       <div class="clip-box clip-box--padding"><span>content</span></div>
       <figcaption>
         <code>padding-box</code>
-        <small>Stops at the inner edge of the border. The dashes have nothing behind them.</small>
+        <small data-zh>停在邊框內緣，虛線後面什麼都沒有。</small>
+        <small data-en>Stops at the inner edge of the border. The dashes have nothing behind them.</small>
       </figcaption>
     </figure>
     <figure class="clip-item">
       <div class="clip-box clip-box--content"><span>content</span></div>
       <figcaption>
         <code>content-box</code>
-        <small>Stops after the padding too. Only the content area is painted.</small>
+        <small data-zh>連 padding 也不畫，只有內容區有顏色。</small>
+        <small data-en>Stops after the padding too. Only the content area is painted.</small>
       </figcaption>
     </figure>
   </div>
 
-  <h2 class="section-title">The gradient border button</h2>
-  <p class="section-note">Two layers: the fill clipped to padding-box, the edge gradient painted across the whole border-box. The border itself is transparent, so the lower layer shows through exactly there — and nowhere else.</p>
+  <h2 class="section-title">
+    <span data-zh>漸層邊框按鈕</span>
+    <span data-en>The gradient border button</span>
+  </h2>
+  <p class="section-note">
+    <span data-zh>兩層背景：底色裁到 padding-box，邊框漸層畫滿整個 border-box。邊框本身是透明的，所以下層只會從邊框那一圈透出來，其他地方都看不到。</span>
+    <span data-en>Two layers: the fill clipped to padding-box, the edge gradient painted across the whole border-box. The border itself is transparent, so the lower layer shows through exactly there — and nowhere else.</span>
+  </p>
   <div class="btn-row">
     <div class="btn-case">
-      <button class="btn" type="button">Close</button>
-      <p class="case good">fill <code>padding-box</code> + edge <code>border-box</code></p>
+      <button class="btn" type="button"><span data-zh>關閉</span><span data-en>Close</span></button>
+      <p class="case good"><span data-zh>底色 <code>padding-box</code>＋邊框 <code>border-box</code></span><span data-en>fill <code>padding-box</code> + edge <code>border-box</code></span></p>
     </div>
     <div class="btn-case">
-      <button class="btn btn--both-border-box" type="button">Close</button>
-      <p class="case bad">both layers <code>border-box</code> — the fill covers the edge</p>
+      <button class="btn btn--both-border-box" type="button"><span data-zh>關閉</span><span data-en>Close</span></button>
+      <p class="case bad"><span data-zh>兩層都用 <code>border-box</code><br>底色把邊框蓋掉</span><span data-en>both layers <code>border-box</code> — the fill covers the edge</span></p>
     </div>
     <div class="btn-case">
-      <button class="btn btn--no-border" type="button">Close</button>
-      <p class="case bad">no transparent border — the edge has nowhere to show</p>
+      <button class="btn btn--no-border" type="button"><span data-zh>關閉</span><span data-en>Close</span></button>
+      <p class="case bad"><span data-zh>邊框不是透明的<br>漸層沒地方透出來</span><span data-en>no transparent border — the edge has nowhere to show</span></p>
     </div>
     <div class="btn-case">
-      <button class="btn btn--swapped" type="button">Close</button>
-      <p class="case bad">layers swapped — the edge paints over the fill</p>
+      <button class="btn btn--swapped" type="button"><span data-zh>關閉</span><span data-en>Close</span></button>
+      <p class="case bad"><span data-zh>兩層順序對調<br>漸層蓋住底色</span><span data-en>layers swapped — the edge paints over the fill</span></p>
     </div>
   </div>
 
-  <h2 class="section-title">Try it</h2>
+  <h2 class="section-title">
+    <span data-zh>自己試試</span>
+    <span data-en>Try it</span>
+  </h2>
   <div class="live">
     <div class="live-preview">
-      <button class="btn btn--live" type="button">Close</button>
+      <button class="btn btn--live" type="button"><span data-zh>關閉</span><span data-en>Close</span></button>
     </div>
     <div class="controls">
       <label class="control">
@@ -74,7 +95,8 @@
       </label>
       <label class="control control--check">
         <input type="checkbox" data-clip>
-        <span>fill layer uses <code>border-box</code></span>
+        <span data-zh>底色那層改用 <code>border-box</code></span>
+        <span data-en>fill layer uses <code>border-box</code></span>
       </label>
     </div>
     <pre class="code"><code data-code></code></pre>

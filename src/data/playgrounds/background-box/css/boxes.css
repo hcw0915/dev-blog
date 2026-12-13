@@ -13,6 +13,7 @@
   margin: 0;
   display: grid;
   gap: 12px;
+  align-content: start; /* 同一列的說明行數不同時，標題仍對齊在圖片下方 */
   justify-items: start;
 }
 

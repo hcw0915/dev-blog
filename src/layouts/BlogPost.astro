@@ -142,7 +142,7 @@ const relatedTopic = myTopics[0] ? TOPICS[myTopics[0]][locale === 'en' ? 'en' : 
 const embedId = (frontmatter as any).playground as string | undefined
 const embed = embedId ? playgrounds.find(p => p.id === embedId) : undefined
 const embedSrcdoc = embed
-  ? buildPreview(embed.files, { entry: embed.entry }).replace(
+  ? buildPreview(embed.files, { entry: embed.entry, locale: locale === "en" ? "en" : "zh" }).replace(
       /<head[^>]*>/i,
       m => m + `<style>html,body{overflow:auto}</style>`
     )

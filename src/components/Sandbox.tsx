@@ -477,11 +477,11 @@ export default function Sandbox({ id, files: original, entry = "index.html", loc
   useEffect(() => {
     const timer = setTimeout(() => {
       setLogs(prev => prev.filter(l => l.source === "editor"))
-      setSrcdoc(buildPreview(files, { entry }))
+      setSrcdoc(buildPreview(files, { entry, locale }))
       persist(files)
     }, 400)
     return () => clearTimeout(timer)
-  }, [files, entry, persist])
+  }, [files, entry, locale, persist])
 
   // console 橋接
   useEffect(() => {
@@ -536,11 +536,11 @@ export default function Sandbox({ id, files: original, entry = "index.html", loc
     // 格式化的編輯走 onChange → setFiles，等一個 tick 讓 state 落地再存
     await new Promise(r => setTimeout(r, 0))
     persist(filesRef.current)
-    setSrcdoc(buildPreview(filesRef.current, { entry }))
+    setSrcdoc(buildPreview(filesRef.current, { entry, locale }))
     setPreviewKey(k => k + 1)
     setFlash(true)
     setTimeout(() => setFlash(false), 1400)
-  }, [persist, entry, formatNow])
+  }, [persist, entry, locale, formatNow])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {

@@ -20,7 +20,7 @@ const editUrl = `${baseUrl}/${playground.id}`
 // body 的 transform 不會影響 100vw / innerWidth，全螢幕 canvas 的 demo 會只畫到左上角 40%。
 // 縮圖不該永遠動：2.5 秒後停止 requestAnimationFrame，任何 demo 都定格在一幀（CSS 動畫照舊，很便宜）。
 // 沒有這行，一張全螢幕 shader 的縮圖就會在列表頁上以 250% 尺寸無限跑 GPU。
-const thumb = buildPreview(playground.files, { entry: playground.entry }).replace(
+const thumb = buildPreview(playground.files, { entry: playground.entry, locale }).replace(
   /<head[^>]*>/i,
   m =>
     m +
