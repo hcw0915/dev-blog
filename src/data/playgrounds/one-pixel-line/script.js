@@ -5,6 +5,17 @@ const GAP = 15.37
 
 const offsetInput = document.getElementById("offset")
 const offsetOut = document.getElementById("offset-out")
+// 預覽會在 <html> 標上 data-locale；英文頁換成英文
+const en = document.documentElement.dataset.locale === "en"
+const HINT = en
+  ? {
+      fractional: "Fractional DPR: the height column jumps between 1 and 2 device pixels, the shadow column has blurry edges, and every border line stays the same.",
+      integer: "Integer DPR: all three columns look the same. Press ⌘+ or ⌘− (Ctrl on Windows) to zoom the browser to 125% or 150%."
+    }
+  : {
+      fractional: "非整數 DPR：height 那欄會在 1 和 2 個實體像素之間跳、shadow 那欄邊緣發糊，border 那欄每條都一樣。",
+      integer: "整數 DPR：三欄看起來一樣。按 ⌘+ 或 ⌘−（Windows 用 Ctrl）把瀏覽器縮放調到 125% 或 150% 試試。"
+    }
 
 // 盒子的上下邊各自四捨五入到實體像素；border 寬度則先往下取整（至少 1 個實體像素）
 const roundPx = v => Math.floor(v + 0.5)
@@ -22,9 +33,7 @@ function render() {
   dprEl.textContent = Number(dpr.toFixed(3))
   const fractional = !Number.isInteger(Math.round(dpr * 1000) / 1000)
   dprEl.parentElement.classList.toggle("fractional", fractional)
-  document.getElementById("hint").textContent = fractional
-    ? "非整數 DPR：height 那欄會在 1 和 2 個實體像素之間跳、shadow 那欄邊緣發糊，border 那欄每條都一樣。"
-    : "整數 DPR：三欄看起來一樣。按 ⌘+ 或 ⌘−（Windows 用 Ctrl）把瀏覽器縮放調到 125% 或 150% 試試。"
+  document.getElementById("hint").textContent = fractional ? HINT.fractional : HINT.integer
 
   for (const col of document.querySelectorAll(".col")) {
     const kind = col.dataset.kind

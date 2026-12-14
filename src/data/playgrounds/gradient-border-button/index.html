@@ -8,36 +8,36 @@
 </head>
 <body>
 
-<label class="toggle"><input type="checkbox" id="real"> 還原設計稿數值（描邊 1px、白 5%→10%；預設放大到 6px、20%→50% 方便看）</label>
-<label class="toggle"><input type="checkbox" id="stripes"> 背後換成條紋（看描邊有沒有透出底色）</label>
+<label class="toggle"><input type="checkbox" id="real"> <span data-zh>還原設計稿數值（描邊 1px、白 5%→10%；預設放大到 6px、20%→50% 方便看）</span><span data-en>Use the design values (1px stroke, white 5%→10%; enlarged to 6px and 20%→50% by default so it is easier to see)</span></label>
+<label class="toggle"><input type="checkbox" id="stripes"> <span data-zh>背後換成條紋（看描邊有沒有透出底色）</span><span data-en>Striped backdrop (see whether the backdrop shows through the stroke)</span></label>
 
 <main class="grid">
   <section class="card">
-    <h2>1. 漸層描邊：雙 background 分層</h2>
+    <h2><span data-zh>1. 漸層描邊：雙 background 分層</span><span data-en>1. Gradient stroke: two background layers</span></h2>
     <button class="btn auth-secondary">✕</button>
-    <p>底色漸層只畫在 padding-box，描邊漸層畫在 border-box，border 本身 transparent。</p>
-    <code>background: &lt;填色&gt; padding-box, &lt;描邊&gt; border-box;</code>
+    <p><span data-zh>底色漸層只畫在 padding-box，描邊漸層畫在 border-box，border 本身 transparent。</span><span data-en>The fill gradient is clipped to padding-box, the stroke gradient fills border-box, and the border itself is transparent.</span></p>
+    <code><span data-zh>background: &lt;填色&gt; padding-box, &lt;描邊&gt; border-box;</span><span data-en>background: &lt;fill&gt; padding-box, &lt;stroke&gt; border-box;</span></code>
   </section>
 
   <section class="card bad">
-    <h2>2. 同上，但填色終點寫 130%</h2>
+    <h2><span data-zh>2. 同上，但填色終點寫 130%</span><span data-en>2. Same, but the fill ends at 130%</span></h2>
     <button class="btn auth-secondary end-130">✕</button>
-    <p>終點落在按鈕下緣之外，底部只到約 #2D343A，整顆偏暗、描邊對比變小。</p>
+    <p><span data-zh>終點落在按鈕下緣之外，底部只到約 #2D343A，整顆偏暗、描邊對比變小。</span><span data-en>The end stop falls below the button's bottom edge, so the bottom only reaches about #2D343A: the button looks darker and the stroke loses contrast.</span></p>
     <code>#20272D 0% → #343B41 130%</code>
   </section>
 
   <section class="card">
-    <h2>3. 半透明實色描邊 + padding-box</h2>
+    <h2><span data-zh>3. 半透明實色描邊 + padding-box</span><span data-en>3. Semi-transparent solid stroke + padding-box</span></h2>
     <button class="btn close">✕</button>
-    <p>漸層只畫到 padding 邊緣，那圈 5% 白是疊在「後面的底色」上。</p>
+    <p><span data-zh>漸層只畫到 padding 邊緣，那圈 5% 白是疊在「後面的底色」上。</span><span data-en>The gradient stops at the padding edge, so the 5% white ring sits on top of the backdrop behind the button.</span></p>
     <code>background-clip: padding-box;</code>
   </section>
 
   <section class="card bad">
-    <h2>4. 同上，但少了 padding-box</h2>
+    <h2><span data-zh>4. 同上，但少了 padding-box</span><span data-en>4. Same, but without padding-box</span></h2>
     <button class="btn close no-clip">✕</button>
-    <p>預設 border-box：漸層延伸到 border 底下，5% 白疊在自己的漸層上，描邊幾乎消失。</p>
-    <code>background-clip: border-box; /* 預設 */</code>
+    <p><span data-zh>預設 border-box：漸層延伸到 border 底下，5% 白疊在自己的漸層上，描邊幾乎消失。</span><span data-en>With the default border-box the gradient extends under the border, the 5% white sits on the button's own gradient, and the stroke almost disappears.</span></p>
+    <code><span data-zh>background-clip: border-box; /* 預設 */</span><span data-en>background-clip: border-box; /* default */</span></code>
   </section>
 </main>
 

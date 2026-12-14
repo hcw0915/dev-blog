@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,53 +13,53 @@
 <body>
 <main class="page">
   <header class="intro">
-    <h1>Gradient Borders</h1>
-    <p>Same goal, four techniques. The backdrop is busy on purpose: it shows which ones keep the inside transparent.</p>
+    <h1><span data-zh>漸層邊框</span><span data-en>Gradient Borders</span></h1>
+    <p><span data-zh>同一個效果，四種寫法。背景故意弄得很花，才看得出哪幾種能讓內部保持透明。</span><span data-en>Same goal, four techniques. The backdrop is busy on purpose: it shows which ones keep the inside transparent.</span></p>
   </header>
 
   <div class="grid">
     <section class="demo">
       <div class="box border-image">
         <h2>border-image</h2>
-        <p>One declaration on top of a normal border.</p>
+        <p><span data-zh>在一般的 border 上多寫一行宣告。</span><span data-en>One declaration on top of a normal border.</span></p>
       </div>
       <ul class="notes">
-        <li class="good">Shortest to write</li>
-        <li class="bad">Ignores border-radius</li>
+        <li class="good"><span data-zh>寫起來最短</span><span data-en>Shortest to write</span></li>
+        <li class="bad"><span data-zh>不吃 border-radius</span><span data-en>Ignores border-radius</span></li>
       </ul>
     </section>
 
     <section class="demo">
       <div class="box bg-clip">
         <h2>background-clip</h2>
-        <p>A solid layer on padding-box over a gradient on border-box.</p>
+        <p><span data-zh>padding-box 鋪實色，border-box 鋪漸層。</span><span data-en>A solid layer on padding-box over a gradient on border-box.</span></p>
       </div>
       <ul class="notes">
-        <li class="good">Rounded corners</li>
-        <li class="bad">Inside needs a solid fill</li>
+        <li class="good"><span data-zh>可以圓角</span><span data-en>Rounded corners</span></li>
+        <li class="bad"><span data-zh>內部必須是實色</span><span data-en>Inside needs a solid fill</span></li>
       </ul>
     </section>
 
     <section class="demo">
       <div class="box mask-border">
         <h2>mask-composite</h2>
-        <p>A pseudo-element masked down to just the border ring.</p>
+        <p><span data-zh>用偽元素遮罩到只剩邊框那一圈。</span><span data-en>A pseudo-element masked down to just the border ring.</span></p>
       </div>
       <ul class="notes">
-        <li class="good">Rounded and truly transparent</li>
-        <li class="bad">Uses up a pseudo-element</li>
+        <li class="good"><span data-zh>圓角，內部真的透明</span><span data-en>Rounded and truly transparent</span></li>
+        <li class="bad"><span data-zh>會佔掉一個偽元素</span><span data-en>Uses up a pseudo-element</span></li>
       </ul>
     </section>
 
     <section class="demo">
       <div class="box glow-border">
         <span class="glow-halo" aria-hidden="true"><span class="glow-ring"></span></span>
-        <h2>Rotating glow</h2>
-        <p>@property registers the angle so the conic-gradient can spin.</p>
+        <h2><span data-zh>旋轉光暈</span><span data-en>Rotating glow</span></h2>
+        <p><span data-zh>用 @property 註冊角度，conic-gradient 才轉得起來。</span><span data-en>@property registers the angle so the conic-gradient can spin.</span></p>
       </div>
       <ul class="notes">
-        <li class="good">Animated, still transparent</li>
-        <li class="bad">Needs @property support</li>
+        <li class="good"><span data-zh>有動畫，內部仍透明</span><span data-en>Animated, still transparent</span></li>
+        <li class="bad"><span data-zh>瀏覽器要支援 @property</span><span data-en>Needs @property support</span></li>
       </ul>
     </section>
   </div>

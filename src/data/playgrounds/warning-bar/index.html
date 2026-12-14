@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,25 +10,25 @@
 <body>
 
 <main class="panel">
-  <h1 class="panel-title">Deploy status</h1>
+  <h1 class="panel-title"><span data-zh>部署狀態</span><span data-en>Deploy status</span></h1>
 
   <div class="task">
-    <div class="task-head"><span>Build</span><span>100%</span></div>
-    <div class="bar" role="progressbar" aria-label="Build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+    <div class="task-head"><span id="label-build"><span data-zh>建置</span><span data-en>Build</span></span><span>100%</span></div>
+    <div class="bar" role="progressbar" aria-labelledby="label-build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
       <div class="fill" style="--value: 100%"></div>
     </div>
   </div>
 
   <div class="task task--warning">
-    <div class="task-head"><span>Uploading assets</span><span>64%</span></div>
-    <div class="bar" role="progressbar" aria-label="Uploading assets" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+    <div class="task-head"><span id="label-upload"><span data-zh>上傳資源</span><span data-en>Uploading assets</span></span><span>64%</span></div>
+    <div class="bar" role="progressbar" aria-labelledby="label-upload" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
       <div class="fill" style="--value: 64%"></div>
     </div>
   </div>
 
   <div class="task task--danger">
-    <div class="task-head"><span>Disk usage</span><span>88%</span></div>
-    <div class="bar" role="progressbar" aria-label="Disk usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88">
+    <div class="task-head"><span id="label-disk"><span data-zh>磁碟用量</span><span data-en>Disk usage</span></span><span>88%</span></div>
+    <div class="bar" role="progressbar" aria-labelledby="label-disk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88">
       <div class="fill" style="--value: 88%"></div>
     </div>
   </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,40 +13,40 @@
 <body>
 <main class="page">
   <header class="intro">
-    <h1>@property Animations</h1>
-    <p>A custom property only animates once the browser knows its type. Register it with @property and integers, colors, numbers and percentages all interpolate.</p>
+    <h1><span data-zh>@property 動畫</span><span data-en>@property Animations</span></h1>
+    <p><span data-zh>自訂屬性要讓瀏覽器知道型別，才做得出動畫。用 @property 註冊之後，整數、顏色、數字、百分比都能內插。</span><span data-en>A custom property only animates once the browser knows its type. Register it with @property and integers, colors, numbers and percentages all interpolate.</span></p>
   </header>
 
   <div class="grid">
     <section class="panel">
-      <h2 class="panel-title">Jackpot counter <code>&lt;integer&gt;</code></h2>
+      <h2 class="panel-title"><span data-zh>彩金計數器</span><span data-en>Jackpot counter</span> <code>&lt;integer&gt;</code></h2>
       <div class="panel-body">
-        <div class="jackpot is-playing" role="img" aria-label="Jackpot $1,250,000"></div>
+        <div class="jackpot is-playing" role="img" aria-label="$1,250,000"></div>
       </div>
-      <button class="replay" type="button" data-replay=".jackpot">Replay</button>
+      <button class="replay" type="button" data-replay=".jackpot"><span data-zh>重播</span><span data-en>Replay</span></button>
     </section>
 
     <section class="panel">
-      <h2 class="panel-title">Gradient hover <code>&lt;color&gt;</code></h2>
+      <h2 class="panel-title"><span data-zh>漸層 hover</span><span data-en>Gradient hover</span> <code>&lt;color&gt;</code></h2>
       <div class="panel-body">
-        <button class="gradient-btn is-registered" type="button">Registered</button>
-        <button class="gradient-btn is-unregistered" type="button">Unregistered</button>
+        <button class="gradient-btn is-registered" type="button"><span data-zh>已註冊</span><span data-en>Registered</span></button>
+        <button class="gradient-btn is-unregistered" type="button"><span data-zh>未註冊</span><span data-en>Unregistered</span></button>
       </div>
-      <p class="panel-note">Hover both. Only the registered one fades between gradients.</p>
+      <p class="panel-note"><span data-zh>兩顆都 hover 看看，只有註冊過的那顆會在兩組漸層之間淡入淡出。</span><span data-en>Hover both. Only the registered one fades between gradients.</span></p>
     </section>
 
     <section class="panel">
-      <h2 class="panel-title">Progress ring <code>&lt;number&gt;</code></h2>
+      <h2 class="panel-title"><span data-zh>進度環</span><span data-en>Progress ring</span> <code>&lt;number&gt;</code></h2>
       <div class="panel-body">
-        <div class="ring is-playing" style="--target: 72" role="img" aria-label="72 percent">
+        <div class="ring is-playing" style="--target: 72" role="img" aria-label="72%">
           <span class="ring-label"></span>
         </div>
       </div>
-      <button class="replay" type="button" data-replay=".ring">Replay</button>
+      <button class="replay" type="button" data-replay=".ring"><span data-zh>重播</span><span data-en>Replay</span></button>
     </section>
 
     <section class="panel">
-      <h2 class="panel-title">Skeleton shimmer <code>&lt;percentage&gt;</code></h2>
+      <h2 class="panel-title"><span data-zh>骨架屏閃光</span><span data-en>Skeleton shimmer</span> <code>&lt;percentage&gt;</code></h2>
       <div class="panel-body">
         <div class="skeleton" aria-hidden="true">
           <span class="sk sk-avatar"></span>
@@ -55,7 +55,7 @@
           <span class="sk sk-line"></span>
         </div>
       </div>
-      <p class="panel-note">The highlight moves by animating --shine, not background-position.</p>
+      <p class="panel-note"><span data-zh>亮光靠動畫改 --shine 移動，不是改 background-position。</span><span data-en>The highlight moves by animating --shine, not background-position.</span></p>
     </section>
   </div>
 </main>

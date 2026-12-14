@@ -7,12 +7,14 @@
   <style>
     html, body { margin: 0; height: 100%; background: #09090b; overflow: hidden; }
     canvas { display: block; width: 100vw; height: 100vh; }
+    /* 語系切換：預覽會在 <html> 標上 data-locale；沒標時顯示中文 */
+    html:not([data-locale="en"]) [data-en], html[data-locale="en"] [data-zh] { display: none; }
     .hint { position: fixed; left: 16px; bottom: 14px; font: 12px/1.4 system-ui, sans-serif; color: rgba(255,255,255,.45); }
   </style>
 </head>
 <body>
   <canvas id="c"></canvas>
-  <div class="hint">動一動滑鼠。改 shader.frag 裡的 SPEED / SCALE / 顏色試試。</div>
+  <div class="hint"><span data-zh>動一動滑鼠。改 shader.frag 裡的 SPEED / SCALE / 顏色試試。</span><span data-en>Move the mouse. Try changing SPEED / SCALE / the colors in shader.frag.</span></div>
   <script type="module" src="main.js"></script>
 </body>
 </html>

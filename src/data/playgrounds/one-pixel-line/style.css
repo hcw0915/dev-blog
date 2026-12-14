@@ -76,3 +76,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 .px.thick { color: var(--warn); font-weight: 700; }
 
 .legend { margin: 16px 2px 0; font-size: 12.5px; color: var(--muted); }
+
+/* 語系切換：預覽會在 <html> 標上 data-locale；沒標時（例如直接開檔）顯示中文 */
+html:not([data-locale="en"]) [data-en],
+html[data-locale="en"] [data-zh] {
+  display: none;
+}

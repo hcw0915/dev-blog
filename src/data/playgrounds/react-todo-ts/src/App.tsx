@@ -4,10 +4,26 @@ import { useLocalState } from './useLocalState'
 
 const FILTERS: Filter[] = ['all', 'active', 'done']
 
+// 預覽會在 <html> 標上 data-locale；英文頁換成英文
+const en = document.documentElement.dataset.locale === 'en'
+const text = en
+  ? {
+      first: 'Change done to a string and watch the editor flag it',
+      second: 'Add a field in types.ts',
+      placeholder: 'New item…',
+      add: 'Add',
+    }
+  : {
+      first: '把 done 改成字串，看編輯器標錯',
+      second: '在 types.ts 加一個欄位',
+      placeholder: '新增一項…',
+      add: '加入',
+    }
+
 export default function App() {
   const [todos, setTodos] = useLocalState<Todo[]>('todos', [
-    { id: 1, text: '把 done 改成字串，看編輯器標錯', done: false },
-    { id: 2, text: '在 types.ts 加一個欄位', done: true },
+    { id: 1, text: text.first, done: false },
+    { id: 2, text: text.second, done: true },
   ])
   const [filter, setFilter] = useState<Filter>('all')
   const [draft, setDraft] = useState('')
@@ -29,8 +45,8 @@ export default function App() {
     <main className="app">
       <h1>Todo <span className="ts">TS</span></h1>
       <form onSubmit={e => { e.preventDefault(); add() }}>
-        <input value={draft} onChange={e => setDraft(e.target.value)} placeholder="新增一項…" />
-        <button type="submit">加入</button>
+        <input value={draft} onChange={e => setDraft(e.target.value)} placeholder={text.placeholder} />
+        <button type="submit">{text.add}</button>
       </form>
       <nav>
         {FILTERS.map(f => (

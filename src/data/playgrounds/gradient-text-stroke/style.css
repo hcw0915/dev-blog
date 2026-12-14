@@ -80,3 +80,9 @@ body {
     filter: brightness(130%) contrast(1.3);
   }
 }
+
+/* 語系切換：預覽會在 <html> 標上 data-locale；沒標時（例如直接開檔）顯示中文 */
+html:not([data-locale="en"]) [data-en],
+html[data-locale="en"] [data-zh] {
+  display: none;
+}

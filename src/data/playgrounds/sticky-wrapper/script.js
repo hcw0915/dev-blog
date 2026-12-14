@@ -1,12 +1,14 @@
 const tpl = document.getElementById("content")
 const boxes = [...document.querySelectorAll(".box")]
+// 預覽會在 <html> 標上 data-locale；英文頁換成英文
+const NAV_LABEL = document.documentElement.dataset.locale === "en" ? "Nav" : "導覽列"
 
 for (const box of boxes) {
   box.append(tpl.content.cloneNode(true))
   const nav = document.createElement("nav")
   nav.className = "nav"
   nav.dataset.sticky = "true"
-  nav.innerHTML = "導覽列 <output>—</output>"
+  nav.innerHTML = `${NAV_LABEL} <output>—</output>`
 
   const slot = box.querySelector(".slot")
   if (box.dataset.case === "a") {
