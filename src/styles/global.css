@@ -156,3 +156,63 @@ pre.astro-code {
   opacity: 0;
   transition: width 0.2s ease, opacity 0.4s ease 0.2s;
 }
+
+/*
+ * 文章示意圖：內嵌 SVG，由 tools/figures/ 產生。顏色只在這裡定義，圖裡只寫類別，
+ * 深淺色才會一起切換。b／c／v 並列的三類、a 起點與判準、r 出錯與漏掉。
+ */
+.diagram {
+  --panel: #fff; --fill: #f6f8fb; --line: #c5cfdb; --ink: #1f2937; --mute: #54677d;
+  --b: #1c54a0; --bf: #e8f0fc; --c: #08766d; --cf: #e2f5f2; --v: #6542a6; --vf: #f1ebfb;
+  --a: #815a23; --af: #fdf3df; --r: #b4233c; --rf: #fdebee;
+  margin: 1.25rem 0 1.75rem;
+  padding: 18px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.dark .diagram {
+  --panel: #0f1623; --fill: #0a101a; --line: #2b3a50; --ink: #e6edf7; --mute: #a3b2c7;
+  --b: #8ebeff; --bf: #14284a; --c: #62dfd2; --cf: #113532; --v: #c3a7ff; --vf: #2b2047;
+  --a: #f6cb86; --af: #33280f; --r: #ff9aa8; --rf: #3a1620;
+}
+.diagram > div { overflow-x: auto; }
+/* 窄螢幕不縮字，改成左右捲 */
+.diagram svg { display: block; width: 100%; min-width: 700px; height: auto; }
+.diagram text { fill: var(--ink); font-size: 15px; font-weight: 700; }
+.diagram rect { fill: var(--fill); stroke: var(--line); stroke-width: 1.3; }
+.diagram .ln { fill: none; stroke: var(--mute); stroke-width: 1.6; }
+.diagram .hd { fill: var(--mute); stroke: none; }
+.diagram .da { stroke-dasharray: 5 5; }
+.diagram circle.o { fill: none; stroke: var(--mute); stroke-width: 1.6; }
+.diagram rect.b { fill: var(--bf); stroke: var(--b); }
+.diagram .ln.b { stroke: var(--b); }
+.diagram text.b, .diagram .hd.b, .diagram circle.b { fill: var(--b); }
+.diagram rect.c { fill: var(--cf); stroke: var(--c); }
+.diagram .ln.c { stroke: var(--c); }
+.diagram text.c, .diagram .hd.c, .diagram circle.c { fill: var(--c); }
+.diagram rect.v { fill: var(--vf); stroke: var(--v); }
+.diagram .ln.v { stroke: var(--v); }
+.diagram text.v, .diagram .hd.v, .diagram circle.v { fill: var(--v); }
+.diagram rect.a { fill: var(--af); stroke: var(--a); }
+.diagram .ln.a { stroke: var(--a); }
+.diagram text.a, .diagram .hd.a, .diagram circle.a { fill: var(--a); }
+.diagram rect.r { fill: var(--rf); stroke: var(--r); }
+.diagram .ln.r { stroke: var(--r); }
+.diagram text.r, .diagram .hd.r, .diagram circle.r { fill: var(--r); }
+.diagram circle.o.r { fill: none; stroke: var(--r); }
+.diagram text.n { font-weight: 400; }
+.diagram text.s { fill: var(--mute); font-size: 13px; font-weight: 400; }
+.diagram text.s.r { fill: var(--r); }
+.diagram text.h { font-size: 22px; }
+.diagram figcaption {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 767px) {
+  .diagram figcaption::after { content: "（圖可以左右滑）"; }
+}

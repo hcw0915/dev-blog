@@ -66,6 +66,7 @@ export const POST_TOPICS: Record<string, TopicId[]> = {
   "dropdown-in-scroll-container": ["css-styling", "browser-platform"],
   "video-crf-by-display-ratio": ["perf-scheduling", "browser-platform"],
   "relo-harness-loop-engineering": ["ai-knowledge", "build-tooling"],
+  "agent-project-skeleton": ["ai-knowledge", "build-tooling"],
   "hairline-fractional-dpr": ["css-styling", "browser-platform"],
   "sticky-wrapper-same-height": ["css-styling"],
   "cookie-local-storage": ["browser-platform"],
@@ -83,6 +84,7 @@ export const POST_TOPICS: Record<string, TopicId[]> = {
   // AI 知識庫：同一套系統的總覽與後續修正
   "knowledge-keyword-rag": ["ai-knowledge"],
   "knowledge-optimization": ["ai-knowledge"],
+  "rag-cag-kag": ["ai-knowledge"],
 
   // CSS：打包、樣式隔離、CSS-in-JS
   "tailwind-embedded-ui-css": ["css-styling", "browser-platform"],
@@ -176,6 +178,7 @@ const DEEP = [
   "short-loop-video-encoding-spec", "sticky-wrapper-same-height", "find-condition-operator-precedence",
   "pwa-start-inline-script",
   "dropdown-in-scroll-container", "video-crf-by-display-ratio", "relo-harness-loop-engineering",
+  "agent-project-skeleton",
 ]
 const TIP = [
   "browser", "eslint-plugin-simple-import-sort", "customize-eslint-rules", "js-new-url-url-search-params",
@@ -191,6 +194,7 @@ const NOTE = [
   "shader-built-in-variables", "next-images", "ssr-ssg-csr-isr", "js-var-let-const", "js-shallow-copy-deep-copy",
   "js-proxy", "blob-file", "cookie-local-storage", "shadow-dom-web-component", "pnpm-monorepo",
   "react-unstyled-component", "react-recursive-folders-components", "frontend-security-xss-csrf-csp",
+  "rag-cag-kag",
 ]
 
 export const POST_KIND: Record<string, PostKind> = Object.fromEntries([
